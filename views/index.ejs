@@ -1,0 +1,93 @@
+<div class="filters">
+  <form method="get" action="/">
+    <button type="submit" name="status" value="all">All</button>
+    <button type="submit" name="status" value="pending">In progress</button>
+    <button type="submit" name="status" value="done">Done</button>
+  </form>
+</div>
+<div class="task-card add-task-card">
+  <button class="add-btn" id="expand-btn">+</button>
+
+  <form id="add-task-form" method="post" action="/add-task" enctype="multipart/form-data" style="display: none;">
+    <input type="text" name="title" placeholder="Task" required>
+    <input type="date" name="dueDate" required>
+    <label class="file-label">
+      📎 Choose file
+      <input type="file" name="taskFile" hidden>
+    </label>
+    <button type="submit">Save</button>
+  </form>
+</div>
+
+<% if (tasks.length === 0) { %>
+    <p class="no-tasks">No tasks here!</p>
+  <% } else { %>
+    <div class="tasks-list">
+      <% tasks.forEach((task, index) => { %>
+        <div class="task-wrapper">
+          <div class="task-card <%= task.done ? 'done' : 'pending' %>">
+            <div>
+              <h3><%= task.title %></h3>
+              <p>Due date: <%= task.dueDate %></p>
+      
+              <% if (task.file) { 
+                const filenameWithExt = task.file.split('/').pop();
+                const dotIndex = filenameWithExt.lastIndexOf('.'); 
+                const underscoreIndex = filenameWithExt.lastIndexOf('_');
+                const originalName = filenameWithExt.substring(0, underscoreIndex) + filenameWithExt.substring(dotIndex); 
+              %>
+              <p>📎 <a href="/<%= task.file %>" download="<%= encodeURIComponent(originalName) %>"><%= originalName %></a></p>
+              <% } %>
+            </div>
+      
+            <div class="task-actions">
+              <form method="post" action="/delete/<%= task.id %>">
+                <button type="submit" class="delete-btn">🗑️</button>
+              </form>
+      
+              <form method="post" action="/toggle/<%= task.id %>">
+                <button type="submit" class="toggle-btn"><%= task.done ? '✔' : '' %></button>
+              </form>
+      
+              <button type="button" class="edit-btn" data-id="<%= task.id %>">Edit</button>
+            </div>
+          </div>
+      
+          <form class="edit-task-form" method="post" action="/edit-task/<%= task.id %>" enctype="multipart/form-data" style="display: none;">
+            <input type="text" name="title" value="<%= task.title %>" required>
+            <input type="date" name="dueDate" value="<%= task.dueDate %>" required>
+            <label class="file-label">
+              📎 Choose file
+              <input type="file" name="taskFile" hidden>
+            </label>
+            <button type="submit">Save</button>
+          </form>
+        </div>
+      <% }) %>
+      
+    </div>
+  <% } %>
+
+  <script>
+    const expandBtn = document.getElementById('expand-btn');
+    const addForm = document.getElementById('add-task-form');
+    const card = document.querySelector('.add-task-card');
+
+    if (expandBtn) {
+      expandBtn.addEventListener('click', () => {
+        addForm.style.display = addForm.style.display === 'none' ? 'block' : 'none';
+        card.classList.toggle('expanded');
+      });
+    }
+  </script>
+
+<script>
+  document.querySelectorAll('.edit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const wrapper = btn.closest('.task-wrapper');
+      const form = wrapper.querySelector('.edit-task-form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+      wrapper.querySelector('.task-card').classList.toggle('expanded');
+    });
+  });
+</script>

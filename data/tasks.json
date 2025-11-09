@@ -1,0 +1,44 @@
+[
+  {
+    "id": 18,
+    "title": "Become a billionarie",
+    "done": true,
+    "dueDate": "2026-12-31",
+    "file": "uploads/Task330NoSQL_1762709895356.dll"
+  },
+  {
+    "id": 13,
+    "title": "Visit South Korea",
+    "done": false,
+    "dueDate": "2027-04-11",
+    "file": null
+  },
+  {
+    "id": 3,
+    "title": "Watch anime episode",
+    "done": false,
+    "dueDate": "2025-10-24",
+    "file": null
+  },
+  {
+    "id": 4,
+    "title": "Do lab one for spp",
+    "done": true,
+    "dueDate": "2025-10-09",
+    "file": null
+  },
+  {
+    "id": 5,
+    "title": "Send prof a github link",
+    "done": true,
+    "dueDate": "2025-11-10",
+    "file": null
+  },
+  {
+    "id": 12,
+    "title": "Post a tiktok",
+    "done": true,
+    "dueDate": "2025-11-09",
+    "file": null
+  }
+]
